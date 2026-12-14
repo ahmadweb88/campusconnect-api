@@ -15,9 +15,6 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0
 WORKDIR /app
 COPY --from=build /app/publish .
 
-# Start with the instructor's SQLite database (Admin account, courses, timetable)
-COPY --from=build /src/campusconnect.db ./campusconnect.db
-
 # Render sends traffic to port 10000
 ENV ASPNETCORE_HTTP_PORTS=10000
 EXPOSE 10000

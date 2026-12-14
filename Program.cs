@@ -6,6 +6,9 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 
+// PostgreSQL (Neon): accept DateTime values of any Kind, same as SQLite did
+AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
+
 var builder = WebApplication.CreateBuilder(args);
 
 // ======================
@@ -38,9 +41,10 @@ builder.Services.AddSwaggerGen(c =>
     });
 });
 
-// SQLite + EF Core
+// PostgreSQL (Neon) + EF Core
+// The connection string comes from the ConnectionStrings__DefaultConnection environment variable on Render
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
+    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
 
 // JWT Authentication
 var jwtKey = builder.Configuration["Jwt:Key"] ?? throw new InvalidOperationException("Jwt:Key must be configured.");
