@@ -1,0 +1,6 @@
+@CampusConnect.API_HostAddress = http://localhost:5072
+
+GET {{CampusConnect.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
